@@ -1,3 +1,5 @@
 // RM Nexus web app — the only file you need to edit.
-// Paste the app's /exec link from Apps Script → Deploy → Manage deployments (Web app URL).
-window.RS_EXEC_URL = 'https://script.google.com/a/macros/rawmusicmedia.org/s/AKfycbzeDQtE3nbZoXOCqZypekgiNXPd-j-cSksLjs4weCNUVYBeXdwzfYTTBKiJchKC11nxzg/exec';
+// The app's /exec link from Apps Script → Deploy → Manage deployments (Web app URL).
+// This link never changes as long as you update with: Manage deployments → pencil → Version: New version → Deploy.
+// Don't use "New deployment" for updates — that makes a new link and this file would need changing.
+window.RS_EXEC_URL = 'https://script.google.com/macros/s/AKfycbyDtjWpztuzrWXjRS1I8L2Mz5mgLqu5oA5hU6yGqqewFmtjpZPlrxW4CNFUviXG8gjHYw/exec';

@@ -11,10 +11,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Sign in">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#F3F2F2">
 <style>
-html,body{margin:0;height:100%;background:#F3F2F2;overscroll-behavior:none}
+html,body{margin:0;height:100%;background:#F3F2F2;overscroll-behavior:none;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
 iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
 #load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#F3F2F2;transition:opacity .3s;z-index:1}
 #load.done{opacity:0;pointer-events:none}
@@ -35,6 +35,18 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
 <iframe id="app" title="Sign in · Raw Material" allow="clipboard-write; fullscreen"></iframe>
 <div id="load" role="status" aria-label="Loading"><img src="../icons/icon-192.png" alt=""><i></i></div>
 <div id="off" hidden><img src="../icons/icon-192.png" alt=""><strong>You're offline</strong><p>Sign-in will be back as soon as the internet reconnects. Please let a member of staff know you're here.</p></div>
+<script>
+/* Kiosk: block pinch/double-tap zoom, and snap back to 100% if iPad Safari zooms anyway */
+(function () {
+  var no = function (e) { e.preventDefault(); };
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (n) { document.addEventListener(n, no, { passive: false }); });
+  document.addEventListener('touchmove', function (e) { if (e.touches.length > 1 || (e.scale && e.scale !== 1)) e.preventDefault(); }, { passive: false });
+  var meta = document.querySelector('meta[name=viewport]'), base = meta.getAttribute('content'), t;
+  function reset() { var v = window.visualViewport; if (!v || v.scale <= 1.01) return; meta.setAttribute('content', base + ', minimum-scale=1'); setTimeout(function () { meta.setAttribute('content', base); }, 60); }
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(reset, 250); });
+  window.addEventListener('orientationchange', function () { setTimeout(reset, 300); });
+})();
+</script>
 <script src="../shell.js" data-page="kiosk" data-root="../"></script>
 </body>
 </html>
