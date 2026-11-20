@@ -8,5 +8,12 @@
   frame.addEventListener('load', function () { setTimeout(done, 400); }); setTimeout(done, 20000);
   function show() { off.hidden = navigator.onLine; if (!navigator.onLine) done(); if (navigator.onLine && frame.getAttribute('src') !== src) frame.setAttribute('src', src); }
   window.addEventListener('online', show); window.addEventListener('offline', show); show();
+  // A new version of RM Nexus asks to be reloaded: reload just the app frame, keeping this page (and the screen they were on)
+  window.addEventListener('message', function (e) {
+    var d = e.data; if (!d || !d.rawSpacesReload || !/^https:\/\/([\w-]+\.)*(google\.com|googleusercontent\.com)$/.test(e.origin)) return;
+    var q2 = new URLSearchParams(q.toString()); if (d.page && !page) q2.set('page', d.page);
+    src = exec + (q2.toString() ? '?' + q2.toString() : ''); if (load) load.className = '';
+    frame.removeAttribute('src'); setTimeout(function () { frame.setAttribute('src', src); setTimeout(done, 20000); }, 50);
+  });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register(root + 'sw.js', { scope: root }).catch(function () {});
 })();
