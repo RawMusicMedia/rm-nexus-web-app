@@ -40,7 +40,6 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
 (function () {
   var no = function (e) { e.preventDefault(); };
   ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (n) { document.addEventListener(n, no, { passive: false }); });
-  document.addEventListener('touchmove', function (e) { if (e.touches.length > 1 || (e.scale && e.scale !== 1)) e.preventDefault(); }, { passive: false });
   var meta = document.querySelector('meta[name=viewport]'), base = meta.getAttribute('content'), t;
   function reset() { var v = window.visualViewport; if (!v || v.scale <= 1.01) return; meta.setAttribute('content', base + ', minimum-scale=1'); setTimeout(function () { meta.setAttribute('content', base); }, 60); }
   if (window.visualViewport) window.visualViewport.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(reset, 250); });
